@@ -36,10 +36,10 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.hidden = fal
 
 // ---------- theme, sound, viewport ----------
 const mq = window.matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+const isDark = () => true;
 function paintTheme() {
   root.dataset.mode = isDark() ? 'dark' : 'light'; $('#themeSwitch').classList.toggle('on', isDark());
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = isDark() ? 'hsl(14 14% 9%)' : 'hsl(38 36% 96%)';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = '#000000';
 }
 function setTheme(t) { root.dataset.theme = t; store.set('bs_theme', t); paintTheme(); }
 if (mq.addEventListener) mq.addEventListener('change', paintTheme);
