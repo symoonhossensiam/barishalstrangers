@@ -3,93 +3,148 @@
 const $ = s => document.querySelector(s);
 const CFG = window.DUMKI_CONFIG || {};
 const MAX = CFG.MAX_MESSAGE || 500;
-const PAGES = ['home','how','guidelines','privacy','terms','contact','chat'];
+const PAGES = ['home','guidelines','privacy','terms','contact','chat'];
 const LINK_RE = /(https?:\/\/|www\.|\b[a-z0-9-]{2,}\.(com|net|org|io|me|bd|xyz|ly|gg|co|app|link|to)\b)/i;
 const configured = CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/YOUR_/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY);
 const sb = configured && window.supabase ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { realtime: { params: { eventsPerSecond: 10 } } }) : null;
 const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
-let dev; try { dev = localStorage.getItem('dk_dev') || (localStorage.setItem('dk_dev', rid()), localStorage.getItem('dk_dev')); } catch (e) { dev = rid(); }
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+let dev = store.get('dk_dev'); if (!dev) { dev = rid(); store.set('dk_dev', dev); }
+const root = document.documentElement;
 
 let mode = 'idle';           // idle | wait | inviting | chat | gone
-let lobby = null, room = null, myId = '', pid = null, pdev = null, myLabel = '', theirLabel = '';
-let blocked = new Set(), skip = new Map(), lastPartner = null, log = [], ready = false;
+let lobby = null, room = null, myId = '', pid = null, pdev = null;
+let blocked = new Set(), skip = new Map(), log = [], full = [], ready = false;
 let inviteT = null, readyT = null, typingOut = false, typingT = null, hideT = null, sentTimes = [], gotTimes = [], lobbyUp = false, dropped = false;
+let curRoute = 'home', onlineN = null, statusMsg = null, titleBase = 'Looking for a stranger…', partnerTyping = false;
+let nextArmed = false, nextT = null, sound = store.get('dk_sound') === '1', actx = null, pendingSeen = false;
 
-$('#yr').textContent = new Date().getFullYear();
-$('#input').maxLength = MAX;
 (function contact() {
   const c = $('#contactText'); c.textContent = '';
   if (CFG.CONTACT_EMAIL) { const a = document.createElement('a'); a.href = 'mailto:' + CFG.CONTACT_EMAIL; a.textContent = CFG.CONTACT_EMAIL; c.append('Questions, appeals or safety concerns: ', a); }
-  else c.textContent = 'Contact email is not set yet (CONTACT_EMAIL in config.js).';
+  else c.textContent = 'Contact details are coming soon.';
 })();
+$('#input').maxLength = MAX;
 const accepted = () => sessionStorage.getItem('dk_ok') === '1';
-const toast = t => { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200); };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3000); };
 
-// ---------- routing & gate ----------
+// ---------- theme, sound, viewport ----------
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+function paintTheme() {
+  root.dataset.mode = isDark() ? 'dark' : 'light'; $('#themeSwitch').classList.toggle('on', isDark());
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = isDark() ? '#130d26' : '#fff4ec';
+}
+function setTheme(t) { root.dataset.theme = t; store.set('dk_theme', t); paintTheme(); }
+if (mq.addEventListener) mq.addEventListener('change', paintTheme);
+$('#themeBtn').onclick = $('#themeRow').onclick = () => setTheme(isDark() ? 'light' : 'dark');
+paintTheme();
+
+function paintSound() { $('#soundLabel').textContent = 'Sound: ' + (sound ? 'on' : 'off'); }
+function ping() {
+  if (!sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), n = actx.currentTime;
+    o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.12, n + .02); g.gain.exponentialRampToValueAtTime(.0001, n + .25);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(n + .26);
+  } catch (e) {}
+}
+$('#soundBtn').onclick = () => { sound = !sound; store.set('dk_sound', sound ? '1' : '0'); paintSound(); ping(); };
+paintSound();
+
+const vv = window.visualViewport;
+function fit() { if (!vv) return; root.style.setProperty('--vvh', vv.height + 'px'); root.style.setProperty('--vvt', vv.offsetTop + 'px'); if (curRoute === 'chat' && vv.offsetTop) window.scrollTo(0, 0); }
+if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit(); }
+
+// ---------- routing ----------
 function route() {
   let r = location.hash.replace(/^#\/?/, '') || 'home';
   if (!PAGES.includes(r)) r = 'home';
-  if (r === 'chat' && !accepted()) { r = 'home'; history.replaceState(null, '', '#/'); openGate(); }
+  if (r === 'chat' && !accepted()) { r = 'home'; history.replaceState(null, '', '#/'); }
+  curRoute = r; document.body.dataset.page = r;
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === r));
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); closeMenu();
   if (r === 'chat') enterChat(); else teardown();
 }
 window.addEventListener('hashchange', route);
-const gate = $('#gate');
-function openGate() { $('#ageChk').checked = $('#ruleChk').checked = false; $('#gateOk').disabled = true; if (!gate.open) gate.showModal(); }
-const gateCheck = () => $('#gateOk').disabled = !($('#ageChk').checked && $('#ruleChk').checked);
-$('#ageChk').onchange = $('#ruleChk').onchange = gateCheck;
-$('#gateCancel').onclick = () => gate.close();
-$('#gateForm').addEventListener('submit', e => { e.preventDefault(); if ($('#gateOk').disabled) return; sessionStorage.setItem('dk_ok', '1'); gate.close(); location.hash = '#/chat'; });
-document.querySelectorAll('[data-start]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); if (accepted()) { if (location.hash === '#/chat') route(); else location.hash = '#/chat'; } else openGate(); }));
+document.querySelectorAll('[data-start]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); sessionStorage.setItem('dk_ok', '1');
+  if (location.hash === '#/chat') route(); else location.hash = '#/chat';
+}));
 
 // ---------- UI helpers ----------
 function show(w) { $('#empty').hidden = w !== 'empty'; $('#searching').hidden = w !== 'searching'; $('#conv').hidden = w !== 'chat'; }
-function setStatus(t, k) { $('#statusText').textContent = t; $('#dot').className = 'dot' + (k ? ' ' + k : ''); }
+const fmtN = n => n.toLocaleString();
+function renderStatus() { $('#statusText').textContent = statusMsg || (onlineN == null ? 'Connecting…' : fmtN(onlineN) + ' online'); }
+function setStatus(msg, k) { statusMsg = msg; $('#dot').className = 'dot' + (k ? ' ' + k : ''); renderStatus(); }
+function renderTitle() { $('#whoLabel').textContent = (partnerTyping && mode === 'chat' && ready) ? 'Stranger is typing…' : titleBase; }
+function setTitle(t) { titleBase = t; renderTitle(); }
 function banner(t) { const b = $('#banner'); b.textContent = t || ''; b.hidden = !t; }
-function clearMessages() { $('#messages').textContent = ''; $('#typing').hidden = true; }
-function scroll() { const m = $('#messages'); m.scrollTop = m.scrollHeight; }
+function clearMessages() { $('#messages').textContent = ''; $('#typing').hidden = true; partnerTyping = false; renderTitle(); }
+function scroll() { const m = $('#messages'); m.scrollTo({ top: m.scrollHeight, behavior: 'smooth' }); }
 function sys(t) { const d = document.createElement('div'); d.className = 'sys'; d.textContent = t; $('#messages').appendChild(d); scroll(); }
 const fmt = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 function addMsg(text, ts, mine) {
+  const old = $('#messages .seen'); if (old) old.remove();
   const d = document.createElement('div'); d.className = 'msg ' + (mine ? 'me' : 'them'); d.append(document.createTextNode(text));
   const t = document.createElement('time'); t.textContent = fmt(ts); d.appendChild(t); $('#messages').appendChild(d); scroll();
 }
+function markSeen() {
+  const old = $('#messages .seen'); if (old) old.remove();
+  const msgs = Array.from($('#messages').children).filter(n => n.classList.contains('msg')); const last = msgs[msgs.length - 1];
+  if (last && last.classList.contains('me')) { const s = document.createElement('div'); s.className = 'seen'; s.textContent = 'Seen'; last.after(s); scroll(); }
+}
+function sendSeen() { try { if (room && ready) room.send({ type: 'broadcast', event: 'seen', payload: {} }); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && pendingSeen) { pendingSeen = false; sendSeen(); } });
 function setInput(on) { $('#input').disabled = !on; $('#sendBtn').disabled = !on; }
+function updateMenu() {
+  const can = (mode === 'chat' && ready) || mode === 'gone';
+  $('#reportBtn').disabled = !can || !log.length && mode === 'gone'; $('#blockBtn').disabled = !can; $('#saveBtn').disabled = !full.length;
+}
 function empty(title, text, kind) {
-  clearMessages(); setInput(false); $('#emptyTitle').textContent = title; $('#emptyText').textContent = text;
-  $('#findBtn').hidden = kind === 'fatal'; $('#avatar').textContent = '?'; $('#whoLabel').textContent = 'DumkiStrangers';
-  setStatus(kind === 'fatal' ? 'Unavailable' : 'Not in a chat', 'off'); show('empty');
+  clearMessages(); setInput(false); disarm(); $('#emptyTitle').textContent = title; $('#emptyText').textContent = text;
+  $('#findBtn').hidden = kind === 'fatal'; setTitle('DumkiStrangers');
+  setStatus(kind === 'fatal' ? 'Unavailable' : null, kind === 'fatal' ? 'off' : ''); show('empty'); updateMenu();
 }
 function setOnline(n) {
-  const t = n + (n === 1 ? ' person online' : ' people online');
-  $('#onlineHome').textContent = t;
-  $('#onlineChat').textContent = mode === 'wait' && n <= 1 ? 'You are the only one here right now. Share the link with a friend, or stay and wait.' : t;
+  onlineN = n; $('#onlineHome').textContent = fmtN(n) + (n === 1 ? ' stranger' : ' strangers') + ' online now'; renderStatus();
+  $('#searchHint').textContent = (mode === 'wait' && n <= 1) ? 'You are the only one here right now. Stay a moment, or share the link with a friend.' : '';
 }
 
 // ---------- lobby / matchmaking ----------
 const peers = () => Object.entries(lobby.presenceState()).map(([id, v]) => Object.assign({ id }, v[v.length - 1]));
-const track = p => lobby && lobby.track(Object.assign({ dev, state: 'idle', t: Date.now(), with: null }, p));
+const track = p => lobby && lobbyUp && lobby.track(Object.assign({ dev, state: 'idle', t: Date.now(), with: null }, p));
 
-async function enterChat() {
-  banner(''); clearMessages(); resetActions();
-  if (!sb) return empty('Setup needed', configured ? 'The realtime library failed to load. Check your connection.' : 'Add your Supabase URL and key in config.js (see README), then redeploy.', 'fatal');
-  show('searching'); setStatus('Connecting…', 'wait');
-  try { const { data } = await sb.from('banned_devices').select('device_id').eq('device_id', dev).limit(1); if (data && data.length) return empty('Access suspended', 'This device has been restricted for breaking the guidelines.', 'fatal'); } catch (e) {}
-  if (lobby) return toWait();
-  myId = rid(); blocked = new Set(); skip = new Map(); lastPartner = null; dropped = false;
+function ensureLobby() {
+  if (!sb || lobby) return;
+  myId = rid();
   lobby = sb.channel('lobby', { config: { presence: { key: myId } } });
   lobby.on('presence', { event: 'sync' }, onSync).subscribe(st => {
-    if (st === 'SUBSCRIBED') { lobbyUp = true; banner(''); if (dropped) { dropped = false; if (mode !== 'idle') empty('Reconnected', 'Your last conversation ended. Find someone new?'); } else toWait(); }
-    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') {
-      if (!lobby || mode === 'gone') return; lobbyUp = false; dropped = true; closeRoom(); mode = 'idle';
-      empty('Connection lost', 'We could not reach the server. Your conversation has ended.'); banner('Disconnected. Trying to reconnect…'); setStatus('Offline', 'off');
+    if (st === 'SUBSCRIBED') {
+      lobbyUp = true; banner('');
+      if (curRoute === 'chat') { if (dropped) { dropped = false; empty('Reconnected', 'Your last conversation ended. Find someone new?'); } else toWait(); }
+      else track({ state: 'home' });
+    } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') {
+      if (!lobby || mode === 'gone') return; lobbyUp = false;
+      if (curRoute === 'chat') {
+        dropped = true; closeRoom(); mode = 'idle';
+        empty('Connection lost', 'We could not reach the server. Your conversation has ended.'); banner('Disconnected. Trying to reconnect…'); setStatus('Offline', 'off');
+      }
     }
   });
 }
+async function enterChat() {
+  banner(''); clearMessages(); full = []; log = [];
+  if (!sb) return empty('Setup needed', configured ? 'The realtime library failed to load. Check your connection.' : 'Add your Supabase URL and key in config.js (see README), then redeploy.', 'fatal');
+  show('searching'); setTitle('Looking for a stranger…'); setStatus(null, 'wait'); setInput(false); updateMenu();
+  try { const { data } = await sb.from('banned_devices').select('device_id').eq('device_id', dev).limit(1); if (data && data.length) return empty('Access suspended', 'This device has been restricted for breaking the guidelines.', 'fatal'); } catch (e) {}
+  if (curRoute !== 'chat') return;
+  if (lobbyUp) return toWait();
+  ensureLobby();
+}
 function toWait() {
-  closeRoom(); clearMessages(); resetActions(); mode = 'wait'; pid = null; show('searching'); setStatus('Searching…', 'wait'); setInput(false);
-  $('#whoLabel').textContent = 'Searching…'; $('#avatar').textContent = '?';
+  closeRoom(); clearMessages(); disarm(); full = []; mode = 'wait'; pid = null; show('searching'); setTitle('Looking for a stranger…'); setStatus(null, 'wait'); setInput(false); updateMenu();
   track({ state: 'wait' }); onSync();
 }
 function onSync() {
@@ -113,37 +168,37 @@ function onSync() {
 
 // ---------- room (one-to-one) ----------
 function startChat(id, d) {
-  mode = 'chat'; pid = id; pdev = d || ''; ready = false; log = []; sentTimes = []; gotTimes = [];
-  myLabel = myId < pid ? 'Stranger 01' : 'Stranger 02'; theirLabel = myId < pid ? 'Stranger 02' : 'Stranger 01';
-  clearMessages(); setInput(false); show('searching'); setStatus('Connecting…', 'wait');
+  mode = 'chat'; pid = id; pdev = d || ''; ready = false; log = []; full = []; sentTimes = []; gotTimes = []; pendingSeen = false;
+  clearMessages(); setInput(false); show('searching'); setTitle('Looking for a stranger…'); setStatus(null, 'wait');
   room = sb.channel('room-' + [myId, pid].sort().join('-'), { config: { broadcast: { self: false }, presence: { key: myId } } });
   room.on('broadcast', { event: 'msg' }, ({ payload }) => onMsg(payload))
-    .on('broadcast', { event: 'typing' }, ({ payload }) => { $('#typing').hidden = !(payload && payload.on); clearTimeout(hideT); if (payload && payload.on) hideT = setTimeout(() => $('#typing').hidden = true, 5000); scroll(); })
+    .on('broadcast', { event: 'typing' }, ({ payload }) => {
+      partnerTyping = !!(payload && payload.on); $('#typing').hidden = !partnerTyping; renderTitle(); clearTimeout(hideT);
+      if (partnerTyping) hideT = setTimeout(() => { partnerTyping = false; $('#typing').hidden = true; renderTitle(); }, 5000); scroll();
+    })
+    .on('broadcast', { event: 'seen' }, () => markSeen())
     .on('broadcast', { event: 'bye' }, () => partnerGone())
     .on('presence', { event: 'leave' }, ({ key }) => { if (key === pid) partnerGone(); })
     .on('presence', { event: 'sync' }, () => { if (!ready && room && room.presenceState()[pid]) becomeReady(); })
     .subscribe(st => { if (st === 'SUBSCRIBED') room.track({ id: myId }); });
-  clearTimeout(readyT); readyT = setTimeout(() => { if (mode === 'chat' && !ready) { lastPartner = pid; toWait(); } }, 9000);
+  clearTimeout(readyT); readyT = setTimeout(() => { if (mode === 'chat' && !ready) { skip.set(pid, Date.now() + 30000); toWait(); } }, 9000);
 }
 function becomeReady() {
-  ready = true; clearTimeout(readyT); show('chat'); setInput(true); setStatus('Connected', '');
-  $('#avatar').textContent = theirLabel.replace('Stranger ', ''); $('#whoLabel').textContent = theirLabel;
-  sys('You are ' + myLabel + '. Say hi. This chat disappears when it ends.'); $('#input').focus();
+  ready = true; clearTimeout(readyT); show('chat'); setInput(true); setStatus(null, ''); setTitle('Chatting with a stranger');
+  sys('You are now chatting with a stranger. Say hi!'); updateMenu(); $('#input').focus();
 }
 function partnerGone() {
-  if (mode !== 'chat') return; mode = 'gone'; setInput(false); setStatus('Stranger left', 'off'); $('#typing').hidden = true;
-  if (ready) sys('The stranger has left the conversation.'); $('#reportBtn').disabled = true; $('#blockBtn').disabled = true;
+  if (mode !== 'chat') return; mode = 'gone'; setInput(false); setStatus('Stranger left', 'off'); setTitle('Stranger left'); $('#typing').hidden = true; partnerTyping = false;
+  if (ready) sys('The stranger has left the conversation.'); updateMenu();
 }
-function resetActions() { $('#reportBtn').disabled = false; $('#blockBtn').disabled = false; }
 function closeRoom() {
   clearTimeout(readyT); clearTimeout(inviteT);
   if (room) { try { room.send({ type: 'broadcast', event: 'bye', payload: {} }); } catch (e) {} const r = room; room = null; setTimeout(() => sb.removeChannel(r), 150); }
-  if (pid) { lastPartner = pid; skip.set(pid, Date.now() + 60000); } log = []; ready = false;
+  if (pid) skip.set(pid, Date.now() + 60000); log = []; ready = false;
 }
 function teardown() {
-  mode = 'gone'; closeRoom();
-  if (lobby) { const l = lobby; lobby = null; try { l.untrack(); } catch (e) {} sb.removeChannel(l); }
-  mode = 'idle'; clearMessages(); banner('');
+  mode = 'gone'; closeRoom(); disarm(); mode = 'idle'; clearMessages(); banner(''); full = [];
+  if (lobbyUp) track({ state: 'home' }); else ensureLobby();
 }
 
 // ---------- messages ----------
@@ -152,8 +207,10 @@ function onMsg(p) {
   const t = Date.now(); gotTimes = gotTimes.filter(x => t - x < 4000); if (gotTimes.length >= 8) return; gotTimes.push(t);
   let text = p.t.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u200B-\u200F\u2028-\u202F]/g, '').trim().slice(0, MAX); if (!text) return;
   if (LINK_RE.test(text)) text = '[link removed]';
-  log.push({ from: theirLabel, text, ts: t }); if (log.length > 20) log.shift();
-  addMsg(text, t, false); $('#typing').hidden = true;
+  log.push({ from: 'reported', text, ts: t }); if (log.length > 20) log.shift();
+  full.push({ me: false, text, ts: t });
+  partnerTyping = false; $('#typing').hidden = true; renderTitle(); addMsg(text, t, false); ping(); updateMenu();
+  if (document.visibilityState === 'visible') sendSeen(); else pendingSeen = true;
 }
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
@@ -163,7 +220,8 @@ $('#form').addEventListener('submit', e => {
   if (LINK_RE.test(text)) return toast('Links are not allowed.');
   sentTimes.push(t); $('#input').value = ''; stopTyping();
   room.send({ type: 'broadcast', event: 'msg', payload: { t: text } });
-  log.push({ from: myLabel, text, ts: t }); if (log.length > 20) log.shift();
+  log.push({ from: 'reporter', text, ts: t }); if (log.length > 20) log.shift();
+  full.push({ me: true, text, ts: t }); updateMenu();
   addMsg(text, t, true); $('#input').focus();
 });
 function stopTyping() { if (typingOut) { typingOut = false; if (room && ready) room.send({ type: 'broadcast', event: 'typing', payload: { on: false } }); } clearTimeout(typingT); }
@@ -174,16 +232,33 @@ $('#input').addEventListener('input', () => {
 });
 
 // ---------- actions ----------
-$('#findBtn').onclick = () => { if (lobby && lobbyUp) toWait(); else { teardown(); enterChat(); } };
-$('#cancelBtn').onclick = () => { closeRoom(); mode = 'idle'; track({ state: 'idle' }); empty('Search cancelled', 'Start a new anonymous conversation when you are ready.'); };
-$('#nextBtn').onclick = () => toWait();
-$('#endBtn').onclick = () => { closeRoom(); mode = 'idle'; track({ state: 'idle' }); empty('Conversation ended', 'Messages have been deleted. Ready for another?'); };
-$('#blockBtn').onclick = () => { if (pid) blocked.add(pid); toast('Stranger blocked'); toWait(); };
-$('#exitBtn').onclick = () => { teardown(); sessionStorage.clear(); location.replace('https://www.wikipedia.org'); };
+const menu = $('#menu');
+function closeMenu() { menu.hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false'); }
+$('#menuBtn').onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; $('#menuBtn').setAttribute('aria-expanded', String(!menu.hidden)); };
+document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+function disarm() { nextArmed = false; clearTimeout(nextT); const b = $('#nextBtn'); b.textContent = 'Next'; b.classList.remove('armed'); }
+$('#nextBtn').onclick = () => {
+  if (!(mode === 'chat' && ready)) return toWait();          // stranger already left: skip right away
+  if (!nextArmed) { nextArmed = true; const b = $('#nextBtn'); b.textContent = 'Sure?'; b.classList.add('armed'); nextT = setTimeout(disarm, 3000); return; }
+  toWait();
+};
+$('#findBtn').onclick = () => { if (lobbyUp) toWait(); else { show('searching'); setTitle('Looking for a stranger…'); ensureLobby(); } };
+$('#cancelBtn').onclick = () => { location.hash = '#/'; };
+$('#endBtn').onclick = () => { closeMenu(); closeRoom(); mode = 'idle'; track({ state: 'idle' }); empty('Chat ended', 'Messages are gone. Ready for someone new?'); };
+$('#blockBtn').onclick = () => { closeMenu(); if (pid) blocked.add(pid); toast('Stranger blocked'); toWait(); };
+$('#saveBtn').onclick = () => {
+  closeMenu(); if (!full.length) return;
+  const lines = full.map(m => '[' + fmt(m.ts) + '] ' + (m.me ? 'You' : 'Stranger') + ': ' + m.text);
+  const blob = new Blob(['DumkiStrangers chat, saved ' + new Date().toLocaleString() + '\n\n' + lines.join('\n') + '\n'], { type: 'text/plain' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dumkistrangers-chat.txt'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Chat saved to this phone');
+};
 window.addEventListener('beforeunload', () => { try { if (room) room.send({ type: 'broadcast', event: 'bye', payload: {} }); } catch (e) {} });
 
 const rd = $('#reportDlg');
-$('#reportBtn').onclick = () => { $('#details').value = ''; rd.showModal(); };
+$('#reportBtn').onclick = () => { closeMenu(); $('#details').value = ''; rd.showModal(); };
 $('#reportCancel').onclick = () => rd.close();
 $('#reportForm').addEventListener('submit', async e => {
   e.preventDefault(); $('#reportSend').disabled = true;
