@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DumkiStrangers: Meet Someone. Stay Anonymous.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Anonymous one-to-one chat with a random stranger. No accounts. Conversations disappear when they end.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#/" aria-label="DumkiStrangers home">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="21" cy="14" r="7" fill="currentColor"/><path d="M5 20c4 5 11 7 18 3" fill="none" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span>Dumki<b>Strangers</b></span>
+  </a>
+  <nav>
+    <a href="#/how">How it works</a>
+    <a href="#/guidelines">Guidelines</a>
+    <a class="btn small" href="#/chat" data-start>Start Chatting</a>
+  </nav>
+</header>
+
+<main>
+  <section data-page="home" class="page hero-wrap">
+    <div class="hero">
+      <p class="eyebrow"><span class="dot"></span><span id="onlineHome">Live</span></p>
+      <h1>Meet Someone.<br>Stay Anonymous.</h1>
+      <p class="lead">Talk to a random stranger. No accounts, no names, no history. When the conversation ends, it disappears.</p>
+      <div class="cta">
+        <a class="btn" href="#/chat" data-start>Start Chatting</a>
+        <a class="btn ghost" href="#/how">How It Works</a>
+      </div>
+      <p class="fine">18+ only. By continuing you accept the community guidelines.</p>
+    </div>
+    <div class="features">
+      <article><h3>Completely Anonymous</h3><p>You are just “Stranger 01” or “Stranger 02”. No profile, no login, no personal details shown.</p></article>
+      <article><h3>Random Connections</h3><p>We pair you with whoever is available next. Not your type? Find someone else in one tap.</p></article>
+      <article><h3>Disappearing Conversations</h3><p>Messages exist only while you both are here. Leave, and the chat is wiped.</p></article>
+    </div>
+    <div class="preview">
+      <h2>Community guidelines, in short</h2>
+      <ul><li>Respect everyone.</li><li>Never share personal information.</li><li>No harassment, hate or threats.</li><li>No spam or unsolicited links.</li></ul>
+      <a href="#/guidelines">Read all guidelines</a>
+    </div>
+  </section>
+
+  <section data-page="how" class="page doc">
+    <h1>How it works</h1>
+    <ol class="steps">
+      <li><b>Enter anonymously.</b><span>Confirm you are 18+ and accept the guidelines. No sign-up needed.</span></li>
+      <li><b>Connect with a random stranger.</b><span>You join a queue and are paired with the next available person.</span></li>
+      <li><b>Talk freely and leave whenever you want.</b><span>Skip, block, report or end the chat at any time. Messages are deleted when it ends.</span></li>
+    </ol>
+    <a class="btn" href="#/chat" data-start>Start Chatting</a>
+  </section>
+
+  <section data-page="guidelines" class="page doc">
+    <h1>Community guidelines</h1>
+    <ol class="rules">
+      <li><b>Respect everyone.</b> Treat strangers the way you want to be treated.</li>
+      <li><b>Do not share personal information.</b> No real names, phone numbers, addresses, socials or school/work details.</li>
+      <li><b>No harassment, bullying or hate speech.</b></li>
+      <li><b>No threats or inappropriate behaviour.</b> Sexual content involving minors is reported to authorities.</li>
+      <li><b>No unsolicited links or spam.</b> Links are blocked automatically.</li>
+      <li><b>Respect other people’s boundaries.</b> If someone wants to stop, let them.</li>
+      <li><b>Do not attempt to identify other users.</b></li>
+      <li><b>Report suspicious or abusive behaviour</b> using the Report button.</li>
+      <li><b>Conversations are temporary and anonymous.</b> Still, assume anything you type could be screenshotted.</li>
+      <li><b>Follow applicable laws and platform policies.</b></li>
+    </ol>
+    <p class="note">Breaking these rules can lead to a temporary or permanent ban. If you are in danger, contact your local emergency services.</p>
+  </section>
+
+  <section data-page="privacy" class="page doc">
+    <h1>Privacy policy</h1>
+    <h3>No account required</h3><p>We do not ask for your name, email, phone number or any profile information.</p>
+    <h3>No public identity</h3><p>Other users only see a label such as “Stranger 01”. They never see your IP address or device details.</p>
+    <h3>Temporary conversation data</h3><p>Messages are relayed live through a realtime service and are not saved by us. When either person leaves, the chat disappears from both screens. We keep no chat history.</p>
+    <h3>Data retention limits</h3><p>The only exception: if someone files a <b>report</b>, the last 20 messages of that conversation are saved for moderators, with the report reason and a random device identifier. Reports are reviewed and deleted when no longer needed for safety or legal reasons.</p>
+    <h3>Safety and moderation</h3><p>We limit message speed, block links, and may ban devices that are reported or abuse the service.</p>
+    <h3>Technical information we process</h3><p>Our hosting and realtime providers process IP addresses and connection data to deliver the service and prevent abuse. We use a random device identifier stored in your browser for bans. We use no advertising trackers.</p>
+  </section>
+
+  <section data-page="terms" class="page doc">
+    <h1>Terms of use</h1>
+    <ol class="rules">
+      <li>You must be 18 or older to use DumkiStrangers.</li>
+      <li>You agree to follow the community guidelines.</li>
+      <li>You are responsible for what you send. Do not use the service for anything illegal.</li>
+      <li>Other users are strangers. Do not trust or meet anyone you talk to here, and never share personal details.</li>
+      <li>We may remove access at any time to protect users.</li>
+      <li>The service is provided “as is”, without warranties.</li>
+    </ol>
+  </section>
+
+  <section data-page="contact" class="page doc">
+    <h1>Contact</h1>
+    <p id="contactText">Loading…</p>
+    <p class="note">To report a specific user, use the Report button inside the chat so moderators receive the conversation context.</p>
+  </section>
+
+  <section data-page="chat" class="page chat-page">
+    <div class="chat" id="chat">
+      <div class="chat-head">
+        <div class="who"><span class="avatar" id="avatar">?</span>
+          <div><div id="whoLabel" class="who-label">DumkiStrangers</div><div class="status"><span class="dot" id="dot"></span><span id="statusText">Connecting…</span></div></div>
+        </div>
+        <button class="btn danger small" id="exitBtn" title="Leave immediately and clear everything">Emergency exit</button>
+      </div>
+
+      <div class="banner" id="banner" hidden></div>
+
+      <div class="stage" id="empty" hidden>
+        <h2 id="emptyTitle">Ready when you are</h2>
+        <p id="emptyText">Start a new anonymous conversation.</p>
+        <button class="btn" id="findBtn">Find a stranger</button>
+      </div>
+      <div class="stage" id="searching" hidden>
+        <div class="loader"><i></i><i></i><i></i></div>
+        <h2>Looking for a stranger…</h2>
+        <p id="onlineChat" class="note"></p>
+        <button class="btn ghost" id="cancelBtn">Cancel</button>
+      </div>
+
+      <div class="conv" id="conv" hidden>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="typing" id="typing" hidden>Stranger is typing<span>.</span><span>.</span><span>.</span></div>
+        <div class="actions">
+          <button class="chip" id="reportBtn">Report</button>
+          <button class="chip" id="blockBtn">Block</button>
+          <button class="chip" id="nextBtn">Find Someone Else</button>
+          <button class="chip" id="endBtn">End Conversation</button>
+        </div>
+        <form class="composer" id="form" autocomplete="off">
+          <input id="input" type="text" placeholder="Type a message" enterkeyhint="send" maxlength="500" autocomplete="off" autocapitalize="sentences">
+          <button class="btn send" type="submit" id="sendBtn">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="yr"></span> DumkiStrangers</span>
+  <span><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms</a><a href="#/contact">Contact</a></span>
+</footer>
+
+<dialog id="gate">
+  <form method="dialog" id="gateForm">
+    <h2>Before you chat</h2>
+    <p>DumkiStrangers connects you with random strangers. Keep it safe:</p>
+    <ul><li>Never share personal information.</li><li>Be respectful. No harassment, hate or threats.</li><li>Chats disappear when they end.</li></ul>
+    <label class="check"><input type="checkbox" id="ageChk"> I am 18 years or older.</label>
+    <label class="check"><input type="checkbox" id="ruleChk"> I accept the <a href="#/guidelines" target="_blank">community guidelines</a>.</label>
+    <div class="row"><button type="button" class="btn ghost" id="gateCancel">Cancel</button><button class="btn" id="gateOk" disabled>Enter</button></div>
+  </form>
+</dialog>
+
+<dialog id="reportDlg">
+  <form method="dialog" id="reportForm">
+    <h2>Report this stranger</h2>
+    <label>Reason
+      <select id="reason">
+        <option value="harassment">Harassment or bullying</option><option value="hate">Hate speech</option>
+        <option value="threats">Threats</option><option value="sexual">Sexual or inappropriate content</option>
+        <option value="spam">Spam</option><option value="personal-info">Asking for personal info</option>
+        <option value="underage">Appears underage</option><option value="other">Other</option>
+      </select></label>
+    <label>Details (optional)<textarea id="details" maxlength="300" rows="3"></textarea></label>
+    <label class="check"><input type="checkbox" id="alsoBlock" checked> Also block and leave this chat</label>
+    <p class="note">The last 20 messages of this chat will be sent to moderators.</p>
+    <div class="row"><button type="button" class="btn ghost" id="reportCancel">Cancel</button><button class="btn" id="reportSend">Send report</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
