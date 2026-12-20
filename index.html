@@ -5,23 +5,22 @@
 <title>Barishal Strangers: Say hi to someone new</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Anonymous one-to-one chat with a random stranger. No accounts. Conversations disappear when they end.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#eef5f1">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
-<script>document.documentElement.dataset.mode='dark'</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('bs_theme')||localStorage.getItem('dk_theme');if(t==='dark'||t==='light')d.dataset.theme=t;d.dataset.mode=(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body data-page="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="19" fill="hsl(0 0% 9%)"/>
+    <rect width="64" height="64" rx="19" fill="hsl(153 75% 30%)"/>
     <path d="M32 53C32 53 17 41 17 27a15 15 0 0 1 30 0C47 41 32 53 32 53z" fill="hsl(0 0% 100%)"/>
-    <path d="M33.5 17.5v11.5H41z" fill="hsl(0 0% 9%)"/>
-    <path d="M30.5 21v8H24z" fill="hsl(0 0% 9%)" opacity=".7"/>
-    <path d="M22.5 30.5h19c-.8 4.2-4.2 6.5-9.5 6.5s-8.7-2.3-9.5-6.5z" fill="hsl(0 0% 9%)"/>
+    <path d="M33.5 17.5v11.5H41z" fill="hsl(153 75% 30%)"/>
+    <path d="M30.5 21v8H24z" fill="hsl(153 75% 30%)" opacity=".7"/>
+    <path d="M22.5 30.5h19c-.8 4.2-4.2 6.5-9.5 6.5s-8.7-2.3-9.5-6.5z" fill="hsl(153 75% 30%)"/>
   </symbol>
 </svg>
+
 
 <button class="icon-btn theme-fab" id="themeBtn" type="button" aria-label="Switch theme">
   <svg class="i i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -30,60 +29,26 @@
 
 <main>
   <section data-page="home" class="page home">
-    <div class="home-wrap">
-      <div class="topline">
-        <span class="mono">Barishal Strangers</span>
-        <span class="mono air"><span class="dot"></span>On Air</span>
+    <div class="home-card">
+      <svg class="logo big" aria-hidden="true"><use href="#logo"/></svg>
+      <p class="brand">Barishal Strangers</p>
+      <h1>Talk to one random stranger.</h1>
+      <p class="sub">Text only. No signup.</p>
+      <a class="btn start" href="#/chat" data-start>Start chatting
+        <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="live"><span class="dot"></span><span id="onlineHome">Finding people…</span></p>
+
+      <div class="zero">
+        <h2>Zero history</h2>
+        <ul>
+          <li>No signup, no profile</li>
+          <li>Chats are temporary</li>
+          <li>Deleted when you leave</li>
+        </ul>
+        <p>We keep no chat history: a chat is deleted as soon as you both leave it. Only a reported chat is kept, for safety review. You must be 18 or older to use this site.</p>
       </div>
 
-      <div class="hero">
-        <p class="mono kicker">No noise · No profiles · No history</p>
-        <h1>Say hi to <span class="accent">someone new.</span></h1>
-        <p class="sub">A quiet line to a stranger from Barishal. Text only, one to one, gone the moment either of you leaves.</p>
-        <a class="btn start" href="#/chat" data-start>Start chatting
-          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="mono live"><span id="onlineHome">Finding people…</span></p>
-        <p class="legal">By tapping Start you confirm you’re 18+ and agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
-      </div>
-
-      <div class="ticker mono" aria-hidden="true"><span>Anonymous &nbsp;/&nbsp; Text only &nbsp;/&nbsp; No signup &nbsp;/&nbsp; 18+ &nbsp;/&nbsp; Barishal &nbsp;/&nbsp; Anonymous &nbsp;/&nbsp; Text only &nbsp;/&nbsp; No signup &nbsp;/&nbsp; 18+ &nbsp;/&nbsp; Barishal &nbsp;/&nbsp;</span></div>
-
-      <article class="story">
-        <section class="blk">
-          <p class="mono">01 &nbsp; The idea</p>
-          <p class="big">Social media got loud. Here there is no feed, no followers and nobody performing. Just two people and a blank line.</p>
-        </section>
-
-        <section class="blk">
-          <p class="mono">02 &nbsp; How it works</p>
-          <p class="line"><em>Tap start.</em> We find another person who is online right now.</p>
-          <p class="line"><em>Say hi.</em> You are both “a stranger”. No names, no photos.</p>
-          <p class="line"><em>Hit Next</em> to move on, or end the chat. It vanishes from both screens.</p>
-        </section>
-
-        <section class="blk">
-          <p class="mono">03 &nbsp; The golden rules</p>
-          <p class="rule">Be kind.</p>
-          <p class="rule">Keep it anonymous.</p>
-          <p class="rule">No spam, no links.</p>
-          <p class="rule">Eighteen and over only.</p>
-          <p class="more"><a href="#/guidelines">Read the full guidelines →</a></p>
-        </section>
-
-        <section class="blk">
-          <p class="mono">04 &nbsp; On the record, off the record</p>
-          <p class="line">Your messages are relayed live and <em>never saved</em>. We keep no chat history and run no ad trackers.</p>
-          <p class="line">The only exception is a report. If someone files one, the last 20 messages go to moderators. <a href="#/privacy">Privacy policy →</a></p>
-        </section>
-
-        <section class="blk end">
-          <p class="big">Ready when <span class="accent">you are.</span></p>
-          <a class="btn start" href="#/chat" data-start>Start chatting
-            <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </section>
-      </article>
-
-      <div class="bottomline mono"><span>Broadcast 001</span><span>Text / Mono</span></div>
+      <p class="legal">By tapping Start you confirm you’re 18+ and agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
     </div>
   </section>
 
@@ -187,43 +152,4 @@
         <div class="messages" id="messages" aria-live="polite"></div>
         <div class="typing" id="typing" hidden><i></i><i></i><i></i><span>Stranger is typing</span></div>
         <div class="replybar" id="replyBar" hidden>
-          <div class="rb-body"><span class="rb-who" id="rbWho"></span><span class="rb-text" id="rbText"></span></div>
-          <button class="rb-close" id="rbClose" type="button" aria-label="Cancel reply"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        </div>
-        <form class="composer" id="form" autocomplete="off">
-          <button class="next" type="button" id="nextBtn">Next</button>
-          <input id="input" type="text" placeholder="Type a message" enterkeyhint="send" maxlength="500" autocomplete="off" autocapitalize="sentences">
-          <button class="send" type="submit" id="sendBtn" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
-        </form>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot mono">
-  <a href="#/guidelines">Guidelines</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/contact">Contact</a>
-</footer>
-
-<dialog id="reportDlg">
-  <form method="dialog" id="reportForm">
-    <h2>Report this stranger</h2>
-    <label>Reason
-      <select id="reason">
-        <option value="harassment">Harassment or bullying</option><option value="hate">Hate speech</option>
-        <option value="threats">Threats</option><option value="sexual">Sexual or inappropriate content</option>
-        <option value="spam">Spam</option><option value="personal-info">Asking for personal info</option>
-        <option value="underage">Appears underage</option><option value="other">Other</option>
-      </select></label>
-    <label>Details (optional)<textarea id="details" maxlength="300" rows="3"></textarea></label>
-    <label class="check"><input type="checkbox" id="alsoBlock" checked> Also block and leave this chat</label>
-    <p class="note">The last 20 messages of this chat will be sent to moderators.</p>
-    <div class="row"><button type="button" class="btn ghost" id="reportCancel">Cancel</button><button class="btn" id="reportSend">Send report</button></div>
-  </form>
-</dialog>
-
-<div class="toast" id="toast" role="status" hidden></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="/config.js"></script>
-<script src="/app.js"></script>
-</body>
-</html>
+          <div class="rb-body"><span class="rb-who"
