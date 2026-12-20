@@ -18,7 +18,7 @@ let lobby = null, room = null, myId = '', pid = null, pdev = null;
 let blocked = new Set(), skip = new Map(), log = [], full = [], ready = false;
 let inviteT = null, readyT = null, typingOut = false, typingT = null, hideT = null, sentTimes = [], gotTimes = [], lobbyUp = false, dropped = false;
 let curRoute = 'home', onlineN = null, statusMsg = null, titleBase = 'Looking for a stranger…', partnerTyping = false;
-const EMOJIS = ['❤️', '😮', '😍', '😢', '😡'];
+const EMOJIS = ['❤️', '😂', '😮', '😍', '😢', '😡'];
 const ID_RE = /^[0-9a-f]{16}$/;
 const byId = new Map();
 let replyTo = null, sheet = null, reactTimes = [];
