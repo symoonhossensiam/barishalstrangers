@@ -358,16 +358,44 @@ $('#saveBtn').onclick = () => {
 };
 window.addEventListener('beforeunload', () => { try { if (room) room.send({ type: 'broadcast', event: 'bye', payload: {} }); } catch (e) {} });
 
-const rd = $('#reportDlg');
-$('#reportBtn').onclick = () => { closeMenu(); $('#details').value = ''; rd.showModal(); };
-$('#reportCancel').onclick = () => rd.close();
+
 $('#reportForm').addEventListener('submit', async e => {
-  e.preventDefault(); $('#reportSend').disabled = true;
-  const { error } = await sb.from('reports').insert({ reason: $('#reason').value, details: $('#details').value.slice(0, 300), transcript: log, reporter_dev: dev, reported_dev: pdev });
-  $('#reportSend').disabled = false; rd.close();
-  if (error) return toast('Could not send report. Try again.');
-  toast('Report sent. Thank you.'); if ($('#alsoBlock').checked) { if (pid) blocked.add(pid); toWait(); }
+  e.preventDefault();
+
+  const btn = $('#reportSend');
+  btn.disabled = true;
+
+  try {
+    if (!sb) throw new Error('Supabase client unavailable');
+
+    const { error } = await sb
+      .from('reports')
+      .insert({
+        reason: $('#reason').value,
+        details: $('#details').value.trim().slice(0, 300),
+        transcript: log.slice(-20),
+        reporter_dev: dev,
+        reported_dev: pdev
+      });
+
+    if (error) throw error;
+
+    rd.close();
+    toast('Report sent successfully!');
+
+    if ($('#alsoBlock').checked) {
+      if (pid) blocked.add(pid);
+      toWait();
+    }
+
+  } catch (err) {
+    console.error('REPORT ERROR:', err);
+    toast('Report failed: ' + (err.message || 'Unknown error'));
+  } finally {
+    btn.disabled = false;
+  }
 });
+
 
 route();
 })();
