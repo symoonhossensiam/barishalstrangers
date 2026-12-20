@@ -2,142 +2,154 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>DumkiStrangers: Meet Someone. Stay Anonymous.</title>
+<title>Dumki Strangers: Say hi to someone new</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Anonymous one-to-one chat with a random stranger. No accounts. Conversations disappear when they end.">
+<meta name="theme-color" content="#fff4ec">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
+<script>try{var d=document.documentElement,t=localStorage.getItem('dk_theme');if(t==='dark'||t==='light')d.dataset.theme=t;d.dataset.mode=(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#2b2a6b">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-<header class="nav" id="nav">
-  <a class="brand" href="#/" aria-label="DumkiStrangers home">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6.5" r="2" fill="#f2a516"/><path d="M16 8.5v3" stroke="#f2a516" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 22c0-6 3.5-10.5 8.5-10.5S24.5 16 24.5 22z" fill="currentColor"/><path d="M6.5 22.5h19" stroke="#f2a516" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="26.5" r="2.2" fill="#f2a516"/></svg>
-    <span>Dumki<b>Strangers</b></span>
-  </a>
-  <nav>
-    <a href="#/how">How it works</a>
-    <a href="#/guidelines">Guidelines</a>
-    <a class="btn small" href="#/chat" data-start>Start Chatting</a>
-  </nav>
-</header>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="dkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".55" stop-color="#ff4f8b"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="19" fill="url(#dkg)"/>
+    <circle cx="32" cy="13.5" r="3.4" fill="#fff"/>
+    <path d="M32 17v5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M15 44c0-12 7-21 17-21s17 9 17 21z" fill="#fff"/>
+    <path d="M12.5 45.5h39" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".92"/>
+    <circle cx="32" cy="52" r="4" fill="#fff"/>
+    <path d="M44 14l1.4 3.1 3.1 1.4-3.1 1.4L44 23l-1.4-3.1-3.1-1.4 3.1-1.4z" fill="#fff" opacity=".85"/>
+  </symbol>
+</svg>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<button class="icon-btn theme-fab" id="themeBtn" type="button" aria-label="Switch theme">
+  <svg class="i i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
 
 <main>
-  <section data-page="home" class="page hero-wrap">
-    <div class="hero">
-      <p class="eyebrow"><span class="dot"></span><span id="onlineHome">Live</span></p>
-      <h1>Somebody’s waiting.<br><em>Say hello.</em></h1>
-      <p class="lead">One random stranger, one quiet chat. No accounts, no names, no trail. When you both leave, it’s gone.</p>
-      <div class="cta">
-        <a class="btn" href="#/chat" data-start>Say hello</a>
-        <a class="btn ghost" href="#/how">How it works</a>
-      </div>
-      <p class="fine">18+ only. By continuing you accept the community guidelines.</p>
+  <section data-page="home" class="page home">
+    <div class="home-card">
+      <svg class="logo big" aria-hidden="true"><use href="#logo"/></svg>
+      <p class="wordmark">DumkiStrangers</p>
+      <h1>Say hi to <span class="grad-text">someone new.</span></h1>
+      <p class="sub">Text only. No signup.</p>
+      <p class="online-pill"><span class="dot"></span><span id="onlineHome">Finding people…</span></p>
+      <a class="btn start" href="#/chat" data-start>Start chatting
+        <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="legal">By tapping Start you confirm you’re 18+ and agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
     </div>
-    <div class="features">
-      <article><h3>Completely Anonymous</h3><p>You are just “Stranger 01” or “Stranger 02”. No profile, no login, no personal details shown.</p></article>
-      <article><h3>Random Connections</h3><p>We pair you with whoever is available next. Not your type? Find someone else in one tap.</p></article>
-      <article><h3>Disappearing Conversations</h3><p>Messages exist only while you both are here. Leave, and the chat is wiped.</p></article>
-    </div>
-    <div class="preview">
-      <h2>Community guidelines, in short</h2>
-      <ul><li>Respect everyone.</li><li>Never share personal information.</li><li>No harassment, hate or threats.</li><li>No spam or unsolicited links.</li></ul>
-      <a href="#/guidelines">Read all guidelines</a>
-    </div>
-  </section>
-
-  <section data-page="how" class="page doc">
-    <h1>How it works</h1>
-    <ol class="steps">
-      <li><b>Enter anonymously.</b><span>Confirm you are 18+ and accept the guidelines. No sign-up needed.</span></li>
-      <li><b>Connect with a random stranger.</b><span>You join a queue and are paired with the next available person.</span></li>
-      <li><b>Talk freely and leave whenever you want.</b><span>Skip, block, report or end the chat at any time. Messages are deleted when it ends.</span></li>
-    </ol>
-    <a class="btn" href="#/chat" data-start>Start Chatting</a>
   </section>
 
   <section data-page="guidelines" class="page doc">
-    <h1>Community guidelines</h1>
-    <ol class="rules">
-      <li><b>Respect everyone.</b> Treat strangers the way you want to be treated.</li>
-      <li><b>Do not share personal information.</b> No real names, phone numbers, addresses, socials or school/work details.</li>
-      <li><b>No harassment, bullying or hate speech.</b></li>
-      <li><b>No threats or inappropriate behaviour.</b> Sexual content involving minors is reported to authorities.</li>
-      <li><b>No unsolicited links or spam.</b> Links are blocked automatically.</li>
-      <li><b>Respect other people’s boundaries.</b> If someone wants to stop, let them.</li>
-      <li><b>Do not attempt to identify other users.</b></li>
-      <li><b>Report suspicious or abusive behaviour</b> using the Report button.</li>
-      <li><b>Conversations are temporary and anonymous.</b> Still, assume anything you type could be screenshotted.</li>
-      <li><b>Follow applicable laws and platform policies.</b></li>
-    </ol>
-    <p class="note">Breaking these rules can lead to a temporary or permanent ban. If you are in danger, contact your local emergency services.</p>
+    <div class="sheet">
+      <a class="back" href="#/">← Back</a>
+      <h1>Community guidelines</h1>
+      <ol class="rules">
+        <li><b>Respect everyone.</b> Treat strangers the way you want to be treated.</li>
+        <li><b>Do not share personal information.</b> No real names, phone numbers, addresses, socials or school/work details.</li>
+        <li><b>No harassment, bullying or hate speech.</b></li>
+        <li><b>No threats or inappropriate behaviour.</b> Sexual content involving minors is reported to authorities.</li>
+        <li><b>No unsolicited links or spam.</b> Links are blocked automatically.</li>
+        <li><b>Respect other people’s boundaries.</b> If someone wants to stop, let them.</li>
+        <li><b>Do not attempt to identify other users.</b></li>
+        <li><b>Report suspicious or abusive behaviour</b> from the ⋮ menu in the chat.</li>
+        <li><b>Conversations are temporary and anonymous.</b> Still, assume anything you type could be screenshotted.</li>
+        <li><b>Follow applicable laws and platform policies.</b></li>
+      </ol>
+      <p class="note">Breaking these rules can lead to a temporary or permanent ban. If you are in danger, contact your local emergency services.</p>
+    </div>
   </section>
 
   <section data-page="privacy" class="page doc">
-    <h1>Privacy policy</h1>
-    <h3>No account required</h3><p>We do not ask for your name, email, phone number or any profile information.</p>
-    <h3>No public identity</h3><p>Other users only see a label such as “Stranger 01”. They never see your IP address or device details.</p>
-    <h3>Temporary conversation data</h3><p>Messages are relayed live through a realtime service and are not saved by us. When either person leaves, the chat disappears from both screens. We keep no chat history.</p>
-    <h3>Data retention limits</h3><p>The only exception: if someone files a <b>report</b>, the last 20 messages of that conversation are saved for moderators, with the report reason and a random device identifier. Reports are reviewed and deleted when no longer needed for safety or legal reasons.</p>
-    <h3>Safety and moderation</h3><p>We limit message speed, block links, and may ban devices that are reported or abuse the service.</p>
-    <h3>Technical information we process</h3><p>Our hosting and realtime providers process IP addresses and connection data to deliver the service and prevent abuse. We use a random device identifier stored in your browser for bans. We use no advertising trackers.</p>
+    <div class="sheet">
+      <a class="back" href="#/">← Back</a>
+      <h1>Privacy policy</h1>
+      <h3>No account required</h3><p>We do not ask for your name, email, phone number or any profile information.</p>
+      <h3>No public identity</h3><p>Other users only see “a stranger”. They never see your IP address or device details.</p>
+      <h3>Temporary conversation data</h3><p>Messages are relayed live through a realtime service and are not saved by us. When either person leaves, the chat disappears from both screens. We keep no chat history. If you choose “Save chat on this phone”, a text file is created on your own device only.</p>
+      <h3>Data retention limits</h3><p>The only exception: if someone files a <b>report</b>, the last 20 messages of that conversation are saved for moderators, with the report reason and a random device identifier. Reports are reviewed and deleted when no longer needed for safety or legal reasons.</p>
+      <h3>Safety and moderation</h3><p>We limit message speed, block links, and may ban devices that are reported or abuse the service.</p>
+      <h3>Technical information we process</h3><p>Our hosting and realtime providers process IP addresses and connection data to deliver the service and prevent abuse. We use a random device identifier stored in your browser for bans. We use no advertising trackers.</p>
+    </div>
   </section>
 
   <section data-page="terms" class="page doc">
-    <h1>Terms of use</h1>
-    <ol class="rules">
-      <li>You must be 18 or older to use DumkiStrangers.</li>
-      <li>You agree to follow the community guidelines.</li>
-      <li>You are responsible for what you send. Do not use the service for anything illegal.</li>
-      <li>Other users are strangers. Do not trust or meet anyone you talk to here, and never share personal details.</li>
-      <li>We may remove access at any time to protect users.</li>
-      <li>The service is provided “as is”, without warranties.</li>
-    </ol>
+    <div class="sheet">
+      <a class="back" href="#/">← Back</a>
+      <h1>Terms of use</h1>
+      <ol class="rules">
+        <li>You must be 18 or older to use DumkiStrangers.</li>
+        <li>You agree to follow the <a href="#/guidelines">community guidelines</a>.</li>
+        <li>You are responsible for what you send. Do not use the service for anything illegal.</li>
+        <li>Other users are strangers. Do not trust or meet anyone you talk to here, and never share personal details.</li>
+        <li>We may remove access at any time to protect users.</li>
+        <li>The service is provided “as is”, without warranties.</li>
+      </ol>
+    </div>
   </section>
 
   <section data-page="contact" class="page doc">
-    <h1>Contact</h1>
-    <p id="contactText">Loading…</p>
-    <p class="note">To report a specific user, use the Report button inside the chat so moderators receive the conversation context.</p>
+    <div class="sheet">
+      <a class="back" href="#/">← Back</a>
+      <h1>Contact</h1>
+      <p id="contactText">Loading…</p>
+      <p class="note">To report a specific user, use Report in the ⋮ menu inside the chat so moderators receive the conversation context.</p>
+    </div>
   </section>
 
   <section data-page="chat" class="page chat-page">
     <div class="chat" id="chat">
-      <div class="chat-head">
-        <div class="who"><span class="avatar" id="avatar">?</span>
-          <div><div id="whoLabel" class="who-label">DumkiStrangers</div><div class="status"><span class="dot" id="dot"></span><span id="statusText">Connecting…</span></div></div>
+      <header class="chat-head">
+        <svg class="logo mini" aria-hidden="true"><use href="#logo"/></svg>
+        <div class="who">
+          <div id="whoLabel" class="who-label">Looking for a stranger…</div>
+          <div class="status"><span class="dot wait" id="dot"></span><span id="statusText">Connecting…</span></div>
         </div>
-        <button class="btn danger small" id="exitBtn" title="Leave immediately and clear everything">Emergency exit</button>
-      </div>
+        <div class="menu-wrap">
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">
+            <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></svg>
+          </button>
+          <div class="menu" id="menu" hidden>
+            <button id="endBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>End chat</span></button>
+            <button id="reportBtn" type="button" class="danger"><svg class="i" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg><span>Report stranger</span></button>
+            <button id="blockBtn" type="button" class="danger"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>Block stranger</span></button>
+            <button id="saveBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Save chat on this phone</span></button>
+            <hr>
+            <button id="soundBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg><span id="soundLabel">Sound: off</span></button>
+            <button id="themeRow" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Dark mode</span><i class="switch" id="themeSwitch"></i></button>
+          </div>
+        </div>
+      </header>
 
       <div class="banner" id="banner" hidden></div>
 
       <div class="stage" id="empty" hidden>
         <h2 id="emptyTitle">Ready when you are</h2>
         <p id="emptyText">Start a new anonymous conversation.</p>
-        <button class="btn" id="findBtn">Find a stranger</button>
+        <button class="btn" id="findBtn" type="button">Find a stranger</button>
+        <a class="btn ghost" href="#/">Home</a>
       </div>
       <div class="stage" id="searching" hidden>
         <div class="loader"><i></i><i></i><i></i></div>
         <h2>Looking for a stranger…</h2>
-        <p id="onlineChat" class="note"></p>
-        <button class="btn ghost" id="cancelBtn">Cancel</button>
+        <p id="searchHint" class="note"></p>
+        <button class="btn ghost" id="cancelBtn" type="button">Cancel</button>
       </div>
 
       <div class="conv" id="conv" hidden>
         <div class="messages" id="messages" aria-live="polite"></div>
-        <div class="typing" id="typing" hidden>Stranger is typing<span>.</span><span>.</span><span>.</span></div>
-        <div class="actions">
-          <button class="chip" id="reportBtn">Report</button>
-          <button class="chip" id="blockBtn">Block</button>
-          <button class="chip" id="endBtn">End Conversation</button>
-        </div>
+        <div class="typing" id="typing" hidden><i></i><i></i><i></i><span>Stranger is typing</span></div>
         <form class="composer" id="form" autocomplete="off">
-          <button class="skip" type="button" id="nextBtn" title="Find someone else" aria-label="Find someone else"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l9 7-9 7z"/><path d="M19 5v14"/></svg></button>
+          <button class="next" type="button" id="nextBtn">Next</button>
           <input id="input" type="text" placeholder="Type a message" enterkeyhint="send" maxlength="500" autocomplete="off" autocapitalize="sentences">
-          <button class="btn send" type="submit" id="sendBtn">Send</button>
+          <button class="send" type="submit" id="sendBtn" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
         </form>
       </div>
     </div>
@@ -145,20 +157,8 @@
 </main>
 
 <footer class="foot">
-  <span>© <span id="yr"></span> DumkiStrangers</span>
-  <span><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms</a><a href="#/contact">Contact</a></span>
+  <a href="#/guidelines">Guidelines</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/contact">Contact</a>
 </footer>
-
-<dialog id="gate">
-  <form method="dialog" id="gateForm">
-    <h2>Before you chat</h2>
-    <p>DumkiStrangers connects you with random strangers. Keep it safe:</p>
-    <ul><li>Never share personal information.</li><li>Be respectful. No harassment, hate or threats.</li><li>Chats disappear when they end.</li></ul>
-    <label class="check"><input type="checkbox" id="ageChk"> I am 18 years or older.</label>
-    <label class="check"><input type="checkbox" id="ruleChk"> I accept the <a href="#/guidelines" target="_blank">community guidelines</a>.</label>
-    <div class="row"><button type="button" class="btn ghost" id="gateCancel">Cancel</button><button class="btn" id="gateOk" disabled>Enter</button></div>
-  </form>
-</dialog>
 
 <dialog id="reportDlg">
   <form method="dialog" id="reportForm">
