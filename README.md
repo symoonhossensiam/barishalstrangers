@@ -1,4 +1,4 @@
-# DumkiStrangers (static site for Vercel + Supabase)
+# Barishal Strangers (static site for Vercel + Supabase)
 
 Anonymous 1-to-1 chat. The website is plain static files. Supabase Realtime (free) does live matching and messaging.
 
