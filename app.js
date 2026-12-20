@@ -1,4 +1,3 @@
-
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
@@ -39,7 +38,7 @@ const mq = window.matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
 function paintTheme() {
   root.dataset.mode = isDark() ? 'dark' : 'light'; $('#themeSwitch').classList.toggle('on', isDark());
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = isDark() ? '#0e1411' : '#eef5f1';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = isDark() ? '#170a0f' : '#fbeff1';
 }
 function setTheme(t) { root.dataset.theme = t; store.set('bs_theme', t); paintTheme(); }
 if (mq.addEventListener) mq.addEventListener('change', paintTheme);
@@ -118,7 +117,7 @@ function empty(title, text, kind) {
   setStatus(kind === 'fatal' ? 'Unavailable' : null, kind === 'fatal' ? 'off' : ''); show('empty'); updateMenu();
 }
 function setOnline(n) {
-  onlineN = n; $('#onlineHome').textContent = fmtN(n) + (n === 1 ? ' stranger' : ' strangers') + ' online now'; renderStatus();
+  onlineN = n; $('#onlineHome').textContent = fmtN(n) + (n === 1 ? ' person is' : ' people are') + ' here right now'; renderStatus();
   $('#searchHint').textContent = (mode === 'wait' && n <= 1) ? 'You are the only one here right now. Stay a moment, or share the link with a friend.' : '';
 }
 
