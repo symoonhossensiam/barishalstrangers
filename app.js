@@ -358,8 +358,6 @@ $('#saveBtn').onclick = () => {
 };
 window.addEventListener('beforeunload', () => { try { if (room) room.send({ type: 'broadcast', event: 'bye', payload: {} }); } catch (e) {} });
 
-
-
 $('#reportForm').addEventListener('submit', async e => {
   e.preventDefault();
 
@@ -368,9 +366,10 @@ $('#reportForm').addEventListener('submit', async e => {
   if (btn.disabled) return;
 
   btn.disabled = true;
+  btn.textContent = 'Sending...';
 
   try {
-    if (!sb) throw new Error('Supabase is not configured.');
+    if (!sb) throw new Error('Supabase is not configured');
 
     const { error } = await sb
       .from('reports')
@@ -384,25 +383,27 @@ $('#reportForm').addEventListener('submit', async e => {
 
     if (error) throw error;
 
+    const shouldBlock = $('#alsoBlock').checked;
+
     rd.close();
     $('#reportForm').reset();
 
     toast('Report sent successfully!');
 
-    if ($('#alsoBlock').checked) {
+    if (shouldBlock) {
       if (pid) blocked.add(pid);
       toWait();
     }
 
   } catch (err) {
-    console.error('Report error:', err);
-    toast('Could not send report. Please try again.');
+    console.error('Report submission error:', err);
+    toast('Report failed: ' + (err.message || 'Try again'));
+
   } finally {
     btn.disabled = false;
+    btn.textContent = 'Send report';
   }
 });
-
-
 
 route();
 })();
