@@ -5,25 +5,23 @@
 <title>Barishal Strangers: Say hi to someone new</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Anonymous one-to-one chat with a random stranger. No accounts. Conversations disappear when they end.">
-<meta name="theme-color" content="hsl(38 36% 96%)">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
-<script>try{var d=document.documentElement,t=localStorage.getItem('bs_theme')||localStorage.getItem('dk_theme');if(t==='dark'||t==='light')d.dataset.theme=t;d.dataset.mode=(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}</script>
+<script>document.documentElement.dataset.mode='dark'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body data-page="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="19" fill="hsl(350 100% 45%)"/>
+    <rect width="64" height="64" rx="19" fill="hsl(0 0% 9%)"/>
     <path d="M32 53C32 53 17 41 17 27a15 15 0 0 1 30 0C47 41 32 53 32 53z" fill="hsl(0 0% 100%)"/>
-    <path d="M33.5 17.5v11.5H41z" fill="hsl(350 100% 45%)"/>
-    <path d="M30.5 21v8H24z" fill="hsl(350 100% 45%)" opacity=".7"/>
-    <path d="M22.5 30.5h19c-.8 4.2-4.2 6.5-9.5 6.5s-8.7-2.3-9.5-6.5z" fill="hsl(350 100% 45%)"/>
+    <path d="M33.5 17.5v11.5H41z" fill="hsl(0 0% 9%)"/>
+    <path d="M30.5 21v8H24z" fill="hsl(0 0% 9%)" opacity=".7"/>
+    <path d="M22.5 30.5h19c-.8 4.2-4.2 6.5-9.5 6.5s-8.7-2.3-9.5-6.5z" fill="hsl(0 0% 9%)"/>
   </symbol>
 </svg>
-
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <button class="icon-btn theme-fab" id="themeBtn" type="button" aria-label="Switch theme">
   <svg class="i i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -32,18 +30,60 @@
 
 <main>
   <section data-page="home" class="page home">
-    <div class="home-card">
-      <div class="pins" aria-hidden="true">
-        <i class="pin pin1"></i><i class="pin pin2"></i><i class="pin pin3"></i><i class="pin pin4"></i><i class="pin pin5"></i><i class="pin pin6"></i>
+    <div class="home-wrap">
+      <div class="topline">
+        <span class="mono">Barishal Strangers</span>
+        <span class="mono air"><span class="dot"></span>On Air</span>
       </div>
-      <svg class="logo big" aria-hidden="true"><use href="#logo"/></svg>
-      <p class="wordmark">Barishal Strangers</p>
-      <h1>Say hi to <span class="accent">someone new.</span></h1>
-      <p class="sub">Text only. No signup.</p>
-      <p class="online-pill"><span class="dot"></span><span id="onlineHome">Finding people…</span></p>
-      <a class="btn start" href="#/chat" data-start>Start chatting
-        <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="legal">By tapping Start you confirm you’re 18+ and agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
+
+      <div class="hero">
+        <p class="mono kicker">No noise · No profiles · No history</p>
+        <h1>Say hi to <span class="accent">someone new.</span></h1>
+        <p class="sub">A quiet line to a stranger from Barishal. Text only, one to one, gone the moment either of you leaves.</p>
+        <a class="btn start" href="#/chat" data-start>Start chatting
+          <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="mono live"><span id="onlineHome">Finding people…</span></p>
+        <p class="legal">By tapping Start you confirm you’re 18+ and agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
+      </div>
+
+      <div class="ticker mono" aria-hidden="true"><span>Anonymous &nbsp;/&nbsp; Text only &nbsp;/&nbsp; No signup &nbsp;/&nbsp; 18+ &nbsp;/&nbsp; Barishal &nbsp;/&nbsp; Anonymous &nbsp;/&nbsp; Text only &nbsp;/&nbsp; No signup &nbsp;/&nbsp; 18+ &nbsp;/&nbsp; Barishal &nbsp;/&nbsp;</span></div>
+
+      <article class="story">
+        <section class="blk">
+          <p class="mono">01 &nbsp; The idea</p>
+          <p class="big">Social media got loud. Here there is no feed, no followers and nobody performing. Just two people and a blank line.</p>
+        </section>
+
+        <section class="blk">
+          <p class="mono">02 &nbsp; How it works</p>
+          <p class="line"><em>Tap start.</em> We find another person who is online right now.</p>
+          <p class="line"><em>Say hi.</em> You are both “a stranger”. No names, no photos.</p>
+          <p class="line"><em>Hit Next</em> to move on, or end the chat. It vanishes from both screens.</p>
+        </section>
+
+        <section class="blk">
+          <p class="mono">03 &nbsp; The golden rules</p>
+          <p class="rule">Be kind.</p>
+          <p class="rule">Keep it anonymous.</p>
+          <p class="rule">No spam, no links.</p>
+          <p class="rule">Eighteen and over only.</p>
+          <p class="more"><a href="#/guidelines">Read the full guidelines →</a></p>
+        </section>
+
+        <section class="blk">
+          <p class="mono">04 &nbsp; On the record, off the record</p>
+          <p class="line">Your messages are relayed live and <em>never saved</em>. We keep no chat history and run no ad trackers.</p>
+          <p class="line">The only exception is a report. If someone files one, the last 20 messages go to moderators. <a href="#/privacy">Privacy policy →</a></p>
+        </section>
+
+        <section class="blk end">
+          <p class="big">Ready when <span class="accent">you are.</span></p>
+          <a class="btn start" href="#/chat" data-start>Start chatting
+            <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </section>
+      </article>
+
+      <div class="bottomline mono"><span>Broadcast 001</span><span>Text / Mono</span></div>
     </div>
   </section>
 
@@ -160,7 +200,7 @@
   </section>
 </main>
 
-<footer class="foot">
+<footer class="foot mono">
   <a href="#/guidelines">Guidelines</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/contact">Contact</a>
 </footer>
 
