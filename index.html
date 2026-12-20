@@ -152,4 +152,43 @@
         <div class="messages" id="messages" aria-live="polite"></div>
         <div class="typing" id="typing" hidden><i></i><i></i><i></i><span>Stranger is typing</span></div>
         <div class="replybar" id="replyBar" hidden>
-          <div class="rb-body"><span class="rb-who"
+          <div class="rb-body"><span class="rb-who" id="rbWho"></span><span class="rb-text" id="rbText"></span></div>
+          <button class="rb-close" id="rbClose" type="button" aria-label="Cancel reply"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <form class="composer" id="form" autocomplete="off">
+          <button class="next" type="button" id="nextBtn">Next</button>
+          <input id="input" type="text" placeholder="Type a message" enterkeyhint="send" maxlength="500" autocomplete="off" autocapitalize="sentences">
+          <button class="send" type="submit" id="sendBtn" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="#/guidelines">Guidelines</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/contact">Contact</a>
+</footer>
+
+<dialog id="reportDlg">
+  <form method="dialog" id="reportForm">
+    <h2>Report this stranger</h2>
+    <label>Reason
+      <select id="reason">
+        <option value="harassment">Harassment or bullying</option><option value="hate">Hate speech</option>
+        <option value="threats">Threats</option><option value="sexual">Sexual or inappropriate content</option>
+        <option value="spam">Spam</option><option value="personal-info">Asking for personal info</option>
+        <option value="underage">Appears underage</option><option value="other">Other</option>
+      </select></label>
+    <label>Details (optional)<textarea id="details" maxlength="300" rows="3"></textarea></label>
+    <label class="check"><input type="checkbox" id="alsoBlock" checked> Also block and leave this chat</label>
+    <p class="note">The last 20 messages of this chat will be sent to moderators.</p>
+    <div class="row"><button type="button" class="btn ghost" id="reportCancel">Cancel</button><button class="btn" id="reportSend">Send report</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
