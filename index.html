@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Barishal Strangers: Say hi to someone new</title>
+<title>Barishal Strangers: Meet someone new</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Anonymous one-to-one chat with a random stranger. No accounts. Conversations disappear when they end.">
-<meta name="theme-color" content="#eef5f1">
+<meta name="description" content="Chat anonymously with a random stranger, one on one. No accounts needed, and every conversation disappears when it ends.">
+<meta name="theme-color" content="#fbeff1">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <script>try{var d=document.documentElement,t=localStorage.getItem('bs_theme')||localStorage.getItem('dk_theme');if(t==='dark'||t==='light')d.dataset.theme=t;d.dataset.mode=(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}</script>
 <link rel="stylesheet" href="/style.css">
@@ -13,11 +13,14 @@
 <body data-page="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 64 64">
-    <rect width="64" height="64" rx="19" fill="hsl(153 75% 30%)"/>
-    <path d="M32 53C32 53 17 41 17 27a15 15 0 0 1 30 0C47 41 32 53 32 53z" fill="hsl(0 0% 100%)"/>
-    <path d="M33.5 17.5v11.5H41z" fill="hsl(153 75% 30%)"/>
-    <path d="M30.5 21v8H24z" fill="hsl(153 75% 30%)" opacity=".7"/>
-    <path d="M22.5 30.5h19c-.8 4.2-4.2 6.5-9.5 6.5s-8.7-2.3-9.5-6.5z" fill="hsl(153 75% 30%)"/>
+    <rect width="64" height="64" rx="32" fill="hsl(346 78% 38%)"/>
+    <rect x="12" y="13" width="32" height="24" rx="10" fill="#fff"/>
+    <path d="M20 36l-2 10 10-8z" fill="#fff"/>
+    <rect x="26" y="26" width="28" height="22" rx="9" fill="hsl(14 100% 82%)"/>
+    <path d="M46 46l4 8-10-5z" fill="hsl(14 100% 82%)"/>
+    <circle cx="33" cy="37" r="2.2" fill="hsl(346 78% 38%)"/>
+    <circle cx="40" cy="37" r="2.2" fill="hsl(346 78% 38%)"/>
+    <circle cx="47" cy="37" r="2.2" fill="hsl(346 78% 38%)"/>
   </symbol>
 </svg>
 
@@ -32,23 +35,23 @@
     <div class="home-card">
       <svg class="logo big" aria-hidden="true"><use href="#logo"/></svg>
       <p class="brand">Barishal Strangers</p>
-      <h1>Talk to one random stranger.</h1>
-      <p class="sub">Text only. No signup.</p>
-      <a class="btn start" href="#/chat" data-start>Start chatting
+      <h1>Meet someone new, anonymously.</h1>
+      <p class="sub">Just words. No account needed.</p>
+      <a class="btn start" href="#/chat" data-start>Begin a chat
         <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="live"><span class="dot"></span><span id="onlineHome">Finding people…</span></p>
 
       <div class="zero">
-        <h2>Zero history</h2>
+        <h2>Leave no trace</h2>
         <ul>
-          <li>No signup, no profile</li>
-          <li>Chats are temporary</li>
-          <li>Deleted when you leave</li>
+          <li>No account, no profile</li>
+          <li>Chats vanish on their own</li>
+          <li>Erased the moment anyone leaves</li>
         </ul>
-        <p>We keep no chat history: a chat is deleted as soon as you both leave it. Only a reported chat is kept, for safety review. You must be 18 or older to use this site.</p>
+        <p>Nothing is stored once a conversation ends. It is wiped as soon as either of you walks away. The one exception is a reported chat, which we hold onto so moderators can review it. You need to be 18 or older to join.</p>
       </div>
 
-      <p class="legal">By tapping Start you confirm you’re 18+ and agree to the <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
+      <p class="legal">Tapping Begin confirms you are 18 or older and accept our <a href="#/terms">Terms</a> and <a href="#/privacy">Privacy Policy</a>.</p>
     </div>
   </section>
 
