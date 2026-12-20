@@ -1,3 +1,4 @@
+
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
@@ -331,10 +332,37 @@ msgsEl.addEventListener('touchend', endTouch); msgsEl.addEventListener('touchcan
 
 // ---------- actions ----------
 const menu = $('#menu');
+const rd = $('#reportDlg');
+const reportForm = $('#reportForm');
+const reportSend = $('#reportSend');
+
 function closeMenu() { menu.hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false'); }
+
 $('#menuBtn').onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; $('#menuBtn').setAttribute('aria-expanded', String(!menu.hidden)); };
 document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeSheet(); } });
+
+// ---------- report dialog ----------
+$('#reportBtn').onclick = () => {
+  closeMenu();
+
+  if (!((mode === 'chat' && ready) || (mode === 'gone' && log.length))) return;
+
+  if (!rd.open) {
+    $('#details').value = '';
+    rd.showModal();
+  }
+};
+
+$('#reportCancel').onclick = () => {
+  if (rd.open) rd.close();
+  reportForm.reset();
+};
+
+// Close the dialog if the user clicks its backdrop.
+rd.addEventListener('click', e => {
+  if (e.target === rd) rd.close();
+});
 
 function disarm() { nextArmed = false; clearTimeout(nextT); const b = $('#nextBtn'); b.textContent = 'Next'; b.classList.remove('armed'); }
 $('#nextBtn').onclick = () => {
@@ -358,18 +386,21 @@ $('#saveBtn').onclick = () => {
 };
 window.addEventListener('beforeunload', () => { try { if (room) room.send({ type: 'broadcast', event: 'bye', payload: {} }); } catch (e) {} });
 
-$('#reportForm').addEventListener('submit', async e => {
+// ---------- report submission ----------
+reportForm.addEventListener('submit', async e => {
   e.preventDefault();
 
-  const btn = $('#reportSend');
+  if (reportSend.disabled) return;
 
-  if (btn.disabled) return;
+  reportSend.disabled = true;
+  reportSend.textContent = 'Sending...';
 
-  btn.disabled = true;
-  btn.textContent = 'Sending...';
+  const shouldBlock = $('#alsoBlock').checked;
 
   try {
     if (!sb) throw new Error('Supabase is not configured');
+
+    if (!log.length) throw new Error('There are no messages to report.');
 
     const { error } = await sb
       .from('reports')
@@ -383,10 +414,8 @@ $('#reportForm').addEventListener('submit', async e => {
 
     if (error) throw error;
 
-    const shouldBlock = $('#alsoBlock').checked;
-
     rd.close();
-    $('#reportForm').reset();
+    reportForm.reset();
 
     toast('Report sent successfully!');
 
@@ -397,11 +426,11 @@ $('#reportForm').addEventListener('submit', async e => {
 
   } catch (err) {
     console.error('Report submission error:', err);
-    toast('Report failed: ' + (err.message || 'Try again'));
+    toast('Report failed: ' + (err.message || 'Please try again.'));
 
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Send report';
+    reportSend.disabled = false;
+    reportSend.textContent = 'Send report';
   }
 });
 
