@@ -359,14 +359,18 @@ $('#saveBtn').onclick = () => {
 window.addEventListener('beforeunload', () => { try { if (room) room.send({ type: 'broadcast', event: 'bye', payload: {} }); } catch (e) {} });
 
 
+
 $('#reportForm').addEventListener('submit', async e => {
   e.preventDefault();
 
   const btn = $('#reportSend');
+
+  if (btn.disabled) return;
+
   btn.disabled = true;
 
   try {
-    if (!sb) throw new Error('Supabase client unavailable');
+    if (!sb) throw new Error('Supabase is not configured.');
 
     const { error } = await sb
       .from('reports')
@@ -381,6 +385,8 @@ $('#reportForm').addEventListener('submit', async e => {
     if (error) throw error;
 
     rd.close();
+    $('#reportForm').reset();
+
     toast('Report sent successfully!');
 
     if ($('#alsoBlock').checked) {
@@ -389,12 +395,13 @@ $('#reportForm').addEventListener('submit', async e => {
     }
 
   } catch (err) {
-    console.error('REPORT ERROR:', err);
-    toast('Report failed: ' + (err.message || 'Unknown error'));
+    console.error('Report error:', err);
+    toast('Could not send report. Please try again.');
   } finally {
     btn.disabled = false;
   }
 });
+
 
 
 route();
